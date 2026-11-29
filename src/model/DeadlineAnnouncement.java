@@ -4,10 +4,14 @@ public class DeadlineAnnouncement extends Announcement {
    private String subject;
    private String dueDate;
 
-   public DeadlineAnnouncement(String var1, String var2, String var3, String var4, String var5) {
-      super(var1, AnnouncementCategory.DEADLINE, var2, var3);
-      this.subject = var4;
-      this.dueDate = var5;
+   public DeadlineAnnouncement(String title,
+                               String details,
+                               String date,
+                               String subject,
+                               String dueDate) {
+      super(title, details, date, AnnouncementCategory.DEADLINE);
+      this.subject = subject;
+      this.dueDate = dueDate;
    }
 
    public String getSubject() {

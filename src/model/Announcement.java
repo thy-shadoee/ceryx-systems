@@ -2,53 +2,40 @@ package model;
 
 public class Announcement {
    private String title;
-   protected AnnouncementCategory category;
    private String details;
-   private String datePosted;
+   private String date;
+   private AnnouncementCategory category;
 
-   public Announcement(String var1, AnnouncementCategory var2, String var3, String var4) {
-      this.title = var1;
-      this.category = var2;
-      this.details = var3;
-      this.datePosted = var4;
+   public Announcement(String title,
+                       String details,
+                       String date,
+                       AnnouncementCategory category) {
+     this.title = title;
+     this.details = details;
+     this.date = date;
+     this.category = category;
    }
 
    public String getTitle() {
       return this.title;
    }
 
-   public void setTitle(String var1) {
-      this.title = var1;
-   }
-
    public AnnouncementCategory getCategory() {
       return this.category;
-   }
-
-   public void setCategory(AnnouncementCategory var1) {
-      this.category = var1;
    }
 
    public String getDetails() {
       return this.details;
    }
 
-   public void setDetails(String var1) {
-      this.details = var1;
-   }
-
    public String getDatePosted() {
-      return this.datePosted;
-   }
-
-   public void setDatePosted(String var1) {
-      this.datePosted = var1;
+      return this.date;
    }
 
    public void displayAnnouncement() {
       System.out.println("Title: " + this.title);
       System.out.println("Category: " + String.valueOf(this.category));
-      System.out.println("Date Posted: " + this.datePosted);
+      System.out.println("Date Posted: " + this.date);
       System.out.println("Details: " + this.details);
    }
 }
