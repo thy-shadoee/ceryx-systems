@@ -1,18 +1,19 @@
 package model;
 
+import java.time.LocalDate;
+
 public class Announcement {
    private String title;
    private String details;
-   private String date;
+   private LocalDate date;
    private Category category;
 
    public Announcement(String title,
                        String details,
-                       String date,
                        Category category) {
      this.title = title;
      this.details = details;
-     this.date = date;
+     this.date = LocalDate.now();
      this.category = category;
    }
 
@@ -28,14 +29,7 @@ public class Announcement {
       return this.details;
    }
 
-   public String getDatePosted() {
+   public LocalDate getDatePosted() {
       return this.date;
-   }
-
-   public void displayAnnouncement() {
-      System.out.println("Title: " + this.title);
-      System.out.println("Category: " + String.valueOf(this.category));
-      System.out.println("Date Posted: " + this.date);
-      System.out.println("Details: " + this.details);
    }
 }
