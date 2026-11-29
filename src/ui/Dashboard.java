@@ -3,13 +3,18 @@ package ui;
 import java.util.List;
 
 import model.User;
+import service.AnnouncementManager;
 import service.UserManager;
 
 public class Dashboard {
+  private final AnnouncementManager announcementManager;
   private final UserManager userManager;
   private final ConsoleInput input;
 
-  public Dashboard(UserManager userManager, ConsoleInput input) {
+  public Dashboard(AnnouncementManager announcementManager,
+                   UserManager userManager,
+                   ConsoleInput input) {
+    this.announcementManager = announcementManager;
     this.userManager = userManager;
     this.input = input;
   }
@@ -28,7 +33,7 @@ public class Dashboard {
       return;
     }
 
-    MenuActionFactory factory = new MenuActionFactory(currentUser, userManager);
+    MenuActionFactory factory = new MenuActionFactory(announcementManager, currentUser, userManager);
     List<MenuItem> menuItems = factory.createMenuFor(currentUser);
 
     System.out.println();
