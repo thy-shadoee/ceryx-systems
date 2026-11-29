@@ -12,7 +12,11 @@ public class ConsoleInput {
   }
 
   public char readChar() {
-    return input.nextLine().charAt(0);
+    String line = input.nextLine();
+    if (line.isEmpty()) {
+      return 'Y';
+    }
+    return line.charAt(0);
   }
 
   public LocalDate readDate() {
