@@ -1,5 +1,7 @@
 package ui;
 
+import java.util.List;
+
 import model.Announcement;
 import service.AnnouncementManager;
 
@@ -22,6 +24,23 @@ public class ViewAnnouncementsAction implements MenuItem {
 
   public void showOldestFirst() {
     for (Announcement announcement : announcementManager.getSortedByDate(false)) {
+      announcement.display();
+      System.out.println("---");
+    }
+  }
+
+  public void searchAnnouncements() {
+    System.out.print("Enter keyword: ");
+    String keyword = input.readLine();
+
+    List<Announcement> results = announcementManager.search(keyword);
+    if (results.isEmpty()) {
+      System.out.println("No announcements match '" + keyword + "'.");
+      return;
+    }
+
+    System.out.println("Search Results: \n");
+    for (Announcement announcement : results) {
       announcement.display();
       System.out.println("---");
     }
@@ -52,7 +71,7 @@ public class ViewAnnouncementsAction implements MenuItem {
           showOldestFirst();
           break;
         case 3:
-          System.out.println("Not implemented yet.");
+          searchAnnouncements();
           break;
         case 4:
           running = false;

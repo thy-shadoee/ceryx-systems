@@ -39,6 +39,21 @@ public class AnnouncementManager {
     return announcements;
   }
 
+  public List<Announcement> search(String keyword) {
+    String query = keyword.toLowerCase();
+    List<Announcement> results = new ArrayList<>();
+
+    for (Announcement announcement : announcements) {
+      String title = announcement.getTitle().toLowerCase();
+      String details = announcement.getDetails().toLowerCase();
+      if (title.contains(query) || details.contains(query)) {
+        results.add(announcement);
+      }
+    }
+
+    return results;
+  }
+
   public Announcement getLatest() {
     if (announcements.isEmpty()) {
       return null;
