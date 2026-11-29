@@ -1,18 +1,35 @@
 package ui;
 
+import model.Announcement;
 import service.AnnouncementManager;
 
 public class ViewAnnouncementsAction implements MenuItem {
   private final AnnouncementManager announcementManager;
-  private final ConsoleInput input = new ConsoleInput();
+  private final ConsoleInput input;
 
-  public ViewAnnouncementsAction(AnnouncementManager announcementManager) {
+  public ViewAnnouncementsAction(AnnouncementManager announcementManager,
+                                 ConsoleInput input) {
     this.announcementManager = announcementManager;
+    this.input = input;
+  }
+
+  public void showNewestFirst() {
+    for (Announcement announcement : announcementManager.getSortedByDate(true)) {
+      announcement.display();
+      System.out.println("---");
+    }
+  }
+
+  public void showOldestFirst() {
+    for (Announcement announcement : announcementManager.getSortedByDate(false)) {
+      announcement.display();
+      System.out.println("---");
+    }
   }
 
   @Override
   public String label() {
-    return "View Announcements";
+    return "View More Announcements";
   }
 
   @Override
@@ -20,21 +37,24 @@ public class ViewAnnouncementsAction implements MenuItem {
     boolean running = true;
     while (running) {
       System.out.println("ANNOUNCEMENTS");
-      System.out.println("Latest Announcement:\n");
-      if (announcementManager.getAll().isEmpty()) {
-        System.out.println("There are no announcements yet.");
-      } else {
-        announcementManager.getLatest().display();
-      }
 
-      System.out.println("\n(1) View More");
-      System.out.println("(2) Back");
+      System.out.println("(1) Newest First");
+      System.out.println("(2) Oldest First");
+      System.out.println("(3) Search");
+      System.out.println("(4) Back");
+      System.out.print(": ");
       int choice = input.readInt();
       switch (choice) {
         case 1:
-          System.out.println("Not implemented yet.");
+          showNewestFirst();
           break;
         case 2:
+          showOldestFirst();
+          break;
+        case 3:
+          System.out.println("Not implemented yet.");
+          break;
+        case 4:
           running = false;
           break;
         default:

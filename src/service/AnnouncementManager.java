@@ -1,6 +1,9 @@
 package service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import model.Announcement;
@@ -17,11 +20,11 @@ public class AnnouncementManager {
     announcements.add(new Fee("Student Membership Fee",
                               "Pay the membership fees before the due date.",
                               200.00,
-                              "2026-12-25"));
+                              LocalDate.parse("2026-12-25")));
     announcements.add(new Deadline("OOP Final Project",
                                    "Any papers must be finalized before the upcoming due date.",
                                    "OOP 101",
-                                   "2026-12-25"));
+                                   LocalDate.parse("2026-12-25")));
   }
 
   public void add(Announcement announcement) {
@@ -41,5 +44,16 @@ public class AnnouncementManager {
       return null;
     }
     return announcements.getLast();
+  }
+
+  public List<Announcement> getSortedByDate(boolean newestFirst) {
+    List<Announcement> sorted = new ArrayList<>(announcements);
+    if (newestFirst) {
+      Collections.reverse(sorted);
+      sorted.sort(Comparator.comparing(Announcement::getDatePosted).reversed());
+    } else {
+      sorted.sort(Comparator.comparing(Announcement::getDatePosted));
+    }
+    return sorted;
   }
 }

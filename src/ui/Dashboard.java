@@ -27,14 +27,25 @@ public class Dashboard {
     System.out.printf("\nWelcome, %s!\n", currentUser.getUsername());
   }
 
+  public void showLatestAnnouncement() {
+    System.out.println("Latest Announcement:\n");
+    if (announcementManager.getAll().isEmpty()) {
+      System.out.println("There are no announcements yet.");
+    } else {
+      announcementManager.getLatest().display();
+    }
+  }
+
   public void showMenu() {
     User currentUser = userManager.getCurrentUser();
     if (currentUser == null) {
       return;
     }
 
-    MenuActionFactory factory = new MenuActionFactory(announcementManager, currentUser, userManager);
+    MenuActionFactory factory = new MenuActionFactory(announcementManager, input, currentUser, userManager);
     List<MenuItem> menuItems = factory.createMenuFor(currentUser);
+
+    showLatestAnnouncement();
 
     System.out.println();
     for (int i = 0; i < menuItems.size(); i++) {

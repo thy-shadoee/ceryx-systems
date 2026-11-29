@@ -3,39 +3,60 @@ package model;
 import java.time.LocalDate;
 
 public abstract class Announcement {
-   private String title;
-   private String details;
-   private LocalDate date;
-   private Category category;
+  private String title;
+  private String details;
+  private LocalDate date;
+  private Category category;
 
-   public Announcement(String title,
-                       String details,
-                       Category category) {
-     this.title = title;
-     this.details = details;
-     this.date = LocalDate.now();
-     this.category = category;
-   }
+  protected void printWrapped(String text) {
+    final int width = 72;
+    String[] words = text.split("\\s+");
+    String line = "";
 
-   public String getTitle() {
-      return this.title;
-   }
+    for (String word : words) {
+      if (line.isEmpty()) {
+        line = word;
+      } else if (line.length() + 1 + word.length() <= width) {
+        line = line + " " + word;
+      } else {
+        System.out.println(line);
+        line = word;
+      }
+    }
 
-   public Category getCategory() {
-      return this.category;
-   }
+    if (!line.isEmpty()) {
+      System.out.println(line);
+    }
+  }
 
-   public String getDetails() {
-      return this.details;
-   }
+  public Announcement(String title,
+                      String details,
+                      Category category) {
+    this.title = title;
+    this.details = details;
+    this.date = LocalDate.now();
+    this.category = category;
+  }
 
-   public LocalDate getDatePosted() {
-      return this.date;
-   }
+  public String getTitle() {
+     return this.title;
+  }
 
-   public void display() {
-     System.out.println("Title: " + title);
-     System.out.println("Date Posted: " + date);
-     System.out.println("Details: " + details);
-   }
+  public Category getCategory() {
+     return this.category;
+  }
+
+  public String getDetails() {
+     return this.details;
+  }
+
+  public LocalDate getDatePosted() {
+     return this.date;
+  }
+
+  public void display() {
+    printWrapped("Title: " + title);
+    System.out.println("Date Posted: " + date);
+    printWrapped("Details: " + details);
+  }
 }
