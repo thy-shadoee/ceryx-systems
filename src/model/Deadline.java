@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class Deadline extends Announcement {
    private String subject;
@@ -21,5 +22,13 @@ public class Deadline extends Announcement {
 
    public LocalDate getDueDate() {
       return this.dueDate;
+   }
+
+   @Override
+   public void display() {
+     super.display();
+     System.out.println("Subject: " + subject);
+     System.out.println("Due Date: " + dueDate);
+     System.out.println("Days Left: " + ChronoUnit.DAYS.between(LocalDate.now(), dueDate));
    }
 }

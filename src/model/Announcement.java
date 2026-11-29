@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-public class Announcement {
+public abstract class Announcement {
    private String title;
    private String details;
    private LocalDate date;
@@ -31,5 +31,11 @@ public class Announcement {
 
    public LocalDate getDatePosted() {
       return this.date;
+   }
+
+   public void display() {
+     System.out.println("Title: " + title);
+     System.out.println("Date Posted: " + date);
+     System.out.println("Details: " + details);
    }
 }
