@@ -11,7 +11,7 @@ public class Fee extends Announcement {
              String details,
              double amount,
              String dueDate) {
-     super(title, details, Category.FEES);
+     super(title, details, Category.FEE);
      this.amount = amount;
      this.dueDate = LocalDate.parse(dueDate);
   }
