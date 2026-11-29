@@ -57,6 +57,12 @@ public class ViewAnnouncementsAction implements MenuItem {
     while (running) {
       System.out.println("ANNOUNCEMENTS");
 
+      if (announcementManager.getAll().isEmpty()) {
+        System.out.println("There are no announcements to display.");
+        running = false;
+        return;
+      }
+
       System.out.println("(1) Newest First");
       System.out.println("(2) Oldest First");
       System.out.println("(3) Search");
