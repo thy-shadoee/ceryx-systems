@@ -19,6 +19,7 @@ public class UserManager {
 
   public UserManager() {
     // Demo Accounts
+    users.add(new Student(nextId++, "user", "password"));
     users.add(new Officer(nextId++, "officer", "officer1234"));
     users.add(new Admin(nextId++, "admin", "admin1234"));
   }
