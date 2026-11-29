@@ -3,13 +3,18 @@ package ui;
 import java.util.List;
 
 import model.User;
+import service.AnnouncementManager;
 import service.UserManager;
 
 public class Dashboard {
+  private final AnnouncementManager announcementManager;
   private final UserManager userManager;
   private final ConsoleInput input;
 
-  public Dashboard(UserManager userManager, ConsoleInput input) {
+  public Dashboard(AnnouncementManager announcementManager,
+                   UserManager userManager,
+                   ConsoleInput input) {
+    this.announcementManager = announcementManager;
     this.userManager = userManager;
     this.input = input;
   }
@@ -22,14 +27,25 @@ public class Dashboard {
     System.out.printf("\nWelcome, %s!\n", currentUser.getUsername());
   }
 
+  public void showLatestAnnouncement() {
+    System.out.println("Latest Announcement:\n");
+    if (announcementManager.getAll().isEmpty()) {
+      System.out.println("There are no announcements yet.");
+    } else {
+      announcementManager.getLatest().display();
+    }
+  }
+
   public void showMenu() {
     User currentUser = userManager.getCurrentUser();
     if (currentUser == null) {
       return;
     }
 
-    MenuActionFactory factory = new MenuActionFactory(currentUser, userManager);
+    MenuActionFactory factory = new MenuActionFactory(announcementManager, input, currentUser, userManager);
     List<MenuItem> menuItems = factory.createMenuFor(currentUser);
+
+    showLatestAnnouncement();
 
     System.out.println();
     for (int i = 0; i < menuItems.size(); i++) {
