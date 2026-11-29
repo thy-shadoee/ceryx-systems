@@ -118,6 +118,59 @@ public class ManageAnnouncementsAction implements MenuItem {
     }
   }
 
+  public void editAnnouncement() {
+    List<Announcement> announcements = announcementManager.getAll();
+
+    if (announcements.isEmpty()) {
+      System.out.println("There are no announcements to edit.");
+      return;
+    }
+
+    System.out.println("Choose an announcement to edit:");
+    for (int i = 0; i < announcements.size(); i++) {
+      System.out.printf("(%d) %s%n", i + 1, announcements.get(i).getTitle());
+    }
+    System.out.print(": ");
+
+    int index = input.readInt();
+    if (index < 1 || index > announcements.size()) {
+      System.out.println("Invalid choice.");
+      return;
+    }
+
+    Announcement selected = announcements.get(index - 1);
+    System.out.println("Current announcement:");
+    selected.display();
+
+    String title = input.readOrKeep("Enter new title (blank to keep): ", selected.getTitle());
+    String details = input.readOrKeep("Enter new details (blank to keep): ", selected.getDetails());
+
+    Announcement draft;
+    if (selected instanceof Deadline) {
+      Deadline deadline = (Deadline) selected;
+      String subject = input.readOrKeep("Enter new subject (blank to keep): ", deadline.getSubject());
+      LocalDate dueDate = input.readDateOrKeep("Enter new due date (YYYY-MM-DD, blank to keep): ",
+                                               deadline.getDueDate());
+      draft = new Deadline(title, details, subject, dueDate);
+    } else if (selected instanceof Fee) {
+      Fee fee = (Fee) selected;
+      double amount = input.readDoubleOrKeep("Enter new fee (blank to keep): ", fee.getAmount());
+      LocalDate dueDate = input.readDateOrKeep("Enter new due date (YYYY-MM-DD, blank to keep): ",
+                                               fee.getDueDate());
+      draft = new Fee(title, details, amount, dueDate);
+    } else {
+      draft = new Event(title, details);
+    }
+
+    System.out.println("\nUpdated Announcement Draft:\n");
+    draft.display();
+
+    if (confirmAction("Save changes")) {
+      selected.edit(draft);
+      System.out.println("Announcement updated.");
+    }
+  }
+
   public void deleteAnnouncement() {
     List<Announcement> announcements = announcementManager.getAll();
 
@@ -164,7 +217,7 @@ public class ManageAnnouncementsAction implements MenuItem {
           newAnnouncement();
           break;
         case 2:
-          System.out.println("Not implemented yet.");
+          editAnnouncement();
           break;
         case 3:
           deleteAnnouncement();

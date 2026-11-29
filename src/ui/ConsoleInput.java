@@ -13,7 +13,7 @@ public class ConsoleInput {
 
   public char readChar() {
     String line = input.nextLine();
-    if (line.isEmpty()) {
+    if (line.isBlank()) {
       return 'Y';
     }
     return line.charAt(0);
@@ -49,5 +49,41 @@ public class ConsoleInput {
     int value = input.nextInt();
     input.nextLine();
     return value;
+  }
+
+  public String readOrKeep(String prompt, String currentValue) {
+    System.out.print(prompt);
+    String value = readLine();
+    return value.isBlank() ? currentValue : value;
+  }
+
+  public LocalDate readDateOrKeep(String prompt, LocalDate currentValue) {
+    while (true) {
+      System.out.print(prompt);
+      String value = readLine();
+      if (value.isBlank()) {
+        return currentValue;
+      }
+      try {
+        return LocalDate.parse(value);
+      } catch (DateTimeParseException e) {
+        System.out.println("Invalid date. Use YYYY-MM-DD.");
+      }
+    }
+  }
+
+  public double readDoubleOrKeep(String prompt, double currentValue) {
+    while (true) {
+      System.out.print(prompt);
+      String value = readLine();
+      if (value.isBlank()) {
+        return currentValue;
+      }
+      try {
+        return Double.parseDouble(value);
+      } catch (NumberFormatException e) {
+        System.out.println("Invalid input. Enter a price (ex. 10.50)");
+      }
+    }
   }
 }

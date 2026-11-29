@@ -25,6 +25,14 @@ public class Fee extends Announcement {
   }
 
   @Override
+  public void edit(Announcement draft) {
+    Fee source = (Fee) draft;
+    super.edit(draft);
+    this.amount = source.getAmount();
+    this.dueDate = source.getDueDate();
+  }
+
+  @Override
   public void display() {
     super.display();
     System.out.println("Amount: " + amount);

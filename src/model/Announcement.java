@@ -54,6 +54,11 @@ public abstract class Announcement {
      return this.date;
   }
 
+  public void edit(Announcement draft) {
+     this.title = draft.getTitle();
+     this.details = draft.getDetails();
+  }
+
   public void display() {
     printWrapped("Title: " + title);
     System.out.println("Date Posted: " + date);
