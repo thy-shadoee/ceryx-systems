@@ -1,5 +1,7 @@
 package ui;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class ConsoleInput {
@@ -7,6 +9,20 @@ public class ConsoleInput {
 
   public String readLine() {
     return input.nextLine();
+  }
+
+  public char readChar() {
+    return input.nextLine().charAt(0);
+  }
+
+  public LocalDate readDate() {
+    while (true) {
+      try {
+        return LocalDate.parse(readLine());
+      } catch (DateTimeParseException e) {
+        System.out.println("Invalid date. Use YYYY-MM-DD.");
+      }
+    }
   }
 
   public double readDouble(String errorMessage) {
