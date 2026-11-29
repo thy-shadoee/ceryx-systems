@@ -1,7 +1,9 @@
 package ui;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import model.Announcement;
 import model.Deadline;
 import model.Event;
 import model.Fee;
@@ -116,6 +118,32 @@ public class ManageAnnouncementsAction implements MenuItem {
     }
   }
 
+  public void deleteAnnouncement() {
+    List<Announcement> announcements = announcementManager.getAll();
+
+    if (announcements.isEmpty()) {
+      System.out.println("There are no announcements to delete.");
+      return;
+    }
+
+    System.out.println("Choose an announcement to delete:");
+    for (int i = 0; i < announcements.size(); i++) {
+      System.out.printf("(%d) %s%n", i + 1, announcements.get(i).getTitle());
+    }
+    System.out.print(": ");
+
+    int index = input.readInt();
+    if (index < 1 || index > announcements.size()) {
+      System.out.println("Invalid choice.");
+      return;
+    }
+
+    if (confirmAction("Delete '" + announcements.get(index - 1).getTitle() + "'")) {
+      announcementManager.remove(index);
+      System.out.println("Announcement deleted.");
+    }
+  }
+
   @Override
   public String label() {
     return "Manage Announcements";
@@ -128,7 +156,7 @@ public class ManageAnnouncementsAction implements MenuItem {
       System.out.println("MANAGE ANNOUNCEMENTS");
       System.out.println("\n(1) New Announcement");
       System.out.println("(2) Edit Announcement");
-      System.out.println("(3) Archive Announcement");
+      System.out.println("(3) Delete Announcement");
       System.out.println("(4) Back");
       int choice = input.readInt();
       switch (choice) {
@@ -136,8 +164,10 @@ public class ManageAnnouncementsAction implements MenuItem {
           newAnnouncement();
           break;
         case 2:
-        case 3:
           System.out.println("Not implemented yet.");
+          break;
+        case 3:
+          deleteAnnouncement();
           break;
         case 4:
           running = false;
