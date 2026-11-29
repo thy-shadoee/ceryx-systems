@@ -9,7 +9,7 @@ public class DeadlineAnnouncement extends Announcement {
                                String date,
                                String subject,
                                String dueDate) {
-      super(title, details, date, AnnouncementCategory.DEADLINE);
+      super(title, details, date, Category.DEADLINE);
       this.subject = subject;
       this.dueDate = dueDate;
    }

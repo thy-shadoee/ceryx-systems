@@ -4,12 +4,12 @@ public class Announcement {
    private String title;
    private String details;
    private String date;
-   private AnnouncementCategory category;
+   private Category category;
 
    public Announcement(String title,
                        String details,
                        String date,
-                       AnnouncementCategory category) {
+                       Category category) {
      this.title = title;
      this.details = details;
      this.date = date;
@@ -20,7 +20,7 @@ public class Announcement {
       return this.title;
    }
 
-   public AnnouncementCategory getCategory() {
+   public Category getCategory() {
       return this.category;
    }
 
