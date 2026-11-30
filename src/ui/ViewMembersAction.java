@@ -21,7 +21,7 @@ public class ViewMembersAction implements MenuItem {
   public void execute() {
     List<User> members = userManager.getUsers();
 
-    System.out.println("MEMBERS");
+    ConsoleMenu.heading("MEMBERS");
     if (members.isEmpty()) {
       System.out.println("There are no members yet.");
       return;

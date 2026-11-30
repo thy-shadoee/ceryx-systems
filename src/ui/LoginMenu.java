@@ -39,10 +39,11 @@ public class LoginMenu {
 
   public boolean display() {
     while (userManager.getCurrentUser() == null) {
-      System.out.println("Log In or Register to Ceryx:");
-      System.out.println("\n(1) Register");
-      System.out.println("(2) Log In");
-      System.out.println("(3) Exit");
+      ConsoleMenu.heading("CERYX LOGIN");
+      ConsoleMenu.option(1, "Register");
+      ConsoleMenu.option(2, "Log In");
+      ConsoleMenu.option(3, "Exit");
+      ConsoleMenu.prompt();
 
       int choice = input.readInt();
 
@@ -56,11 +57,10 @@ public class LoginMenu {
         case 3:
           return false;
         default:
-          System.out.println("Invalid option.");
+          ConsoleMenu.invalid();
       }
     }
 
     return true;
   }
- 
 }

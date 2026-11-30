@@ -28,10 +28,7 @@ public class ManageUsersAction implements MenuItem {
 
   private void printUsers(List<User> users) {
     for (User user : users) {
-      System.out.printf("(%d) %s - %s%n",
-                        user.getId(),
-                        user.getUsername(),
-                        user.getRole().label());
+      ConsoleMenu.option(user.getId(), user.getUsername() + " - " + user.getRole().label());
     }
   }
 
@@ -44,22 +41,22 @@ public class ManageUsersAction implements MenuItem {
 
     System.out.println(question);
     printUsers(users);
-    System.out.print(": ");
+    ConsoleMenu.prompt();
 
     int choice = input.readInt();
     if (choice < 1 || choice > users.size()) {
-      System.out.println("Invalid choice.");
+      ConsoleMenu.invalid();
       return null;
     }
     return users.get(choice - 1);
   }
 
   private Role selectRole() {
-    System.out.println("Choose a role:");
-    System.out.println("(1) Student");
-    System.out.println("(2) Officer");
-    System.out.println("(3) Admin");
-    System.out.print(": ");
+    ConsoleMenu.heading("CHOOSE A ROLE");
+    ConsoleMenu.option(1, "Student");
+    ConsoleMenu.option(2, "Officer");
+    ConsoleMenu.option(3, "Admin");
+    ConsoleMenu.prompt();
 
     return switch (input.readInt()) {
       case 1 -> Role.STUDENT;
@@ -70,7 +67,7 @@ public class ManageUsersAction implements MenuItem {
   }
 
   private void viewUsers() {
-    System.out.println("USERS");
+    ConsoleMenu.heading("USERS");
     printUsers(userManager.getUsers());
   }
 
@@ -148,13 +145,13 @@ public class ManageUsersAction implements MenuItem {
   public void execute() {
     boolean running = true;
     while (running) {
-      System.out.println("MANAGE USERS");
-      System.out.println("\n(1) View Users");
-      System.out.println("(2) Change Role");
-      System.out.println("(3) Reset Password");
-      System.out.println("(4) Delete User");
-      System.out.println("(5) Back");
-      System.out.print(": ");
+      ConsoleMenu.heading("MANAGE USERS");
+      ConsoleMenu.option(1, "View Users");
+      ConsoleMenu.option(2, "Change Role");
+      ConsoleMenu.option(3, "Reset Password");
+      ConsoleMenu.option(4, "Delete User");
+      ConsoleMenu.option(5, "Back");
+      ConsoleMenu.prompt();
 
       switch (input.readInt()) {
         case 1 -> viewUsers();
@@ -162,7 +159,7 @@ public class ManageUsersAction implements MenuItem {
         case 3 -> resetUserPassword();
         case 4 -> deleteUser();
         case 5 -> running = false;
-        default -> System.out.println("Invalid option.");
+        default -> ConsoleMenu.invalid();
       }
     }
   }

@@ -97,11 +97,11 @@ public class ManageAnnouncementsAction implements MenuItem {
   }
 
   public void newAnnouncement() {
-    System.out.println("Choose a category:");
-    System.out.println("(1) EVENT");
-    System.out.println("(2) DEADLINE");
-    System.out.println("(3) FEE");
-    System.out.print(": ");
+    ConsoleMenu.heading("CHOOSE A CATEGORY");
+    ConsoleMenu.option(1, "EVENT");
+    ConsoleMenu.option(2, "DEADLINE");
+    ConsoleMenu.option(3, "FEE");
+    ConsoleMenu.prompt();
     int choice = input.readInt();
     switch (choice) {
       case 1:
@@ -114,7 +114,7 @@ public class ManageAnnouncementsAction implements MenuItem {
         postNewFee();
         break;
       default:
-        System.out.println("Invalid option.");
+        ConsoleMenu.invalid();
     }
   }
 
@@ -128,13 +128,13 @@ public class ManageAnnouncementsAction implements MenuItem {
 
     System.out.println("Choose an announcement to edit:");
     for (int i = 0; i < announcements.size(); i++) {
-      System.out.printf("(%d) %s%n", i + 1, announcements.get(i).getTitle());
+      ConsoleMenu.option(i + 1, announcements.get(i).getTitle());
     }
-    System.out.print(": ");
+    ConsoleMenu.prompt();
 
     int index = input.readInt();
     if (index < 1 || index > announcements.size()) {
-      System.out.println("Invalid choice.");
+      ConsoleMenu.invalid();
       return;
     }
 
@@ -181,13 +181,13 @@ public class ManageAnnouncementsAction implements MenuItem {
 
     System.out.println("Choose an announcement to delete:");
     for (int i = 0; i < announcements.size(); i++) {
-      System.out.printf("(%d) %s%n", i + 1, announcements.get(i).getTitle());
+      ConsoleMenu.option(i + 1, announcements.get(i).getTitle());
     }
-    System.out.print(": ");
+    ConsoleMenu.prompt();
 
     int index = input.readInt();
     if (index < 1 || index > announcements.size()) {
-      System.out.println("Invalid choice.");
+      ConsoleMenu.invalid();
       return;
     }
 
@@ -206,11 +206,12 @@ public class ManageAnnouncementsAction implements MenuItem {
   public void execute() {
     boolean running = true;
     while (running) {
-      System.out.println("MANAGE ANNOUNCEMENTS");
-      System.out.println("\n(1) New Announcement");
-      System.out.println("(2) Edit Announcement");
-      System.out.println("(3) Delete Announcement");
-      System.out.println("(4) Back");
+      ConsoleMenu.heading("MANAGE ANNOUNCEMENTS");
+      ConsoleMenu.option(1, "New Announcement");
+      ConsoleMenu.option(2, "Edit Announcement");
+      ConsoleMenu.option(3, "Delete Announcement");
+      ConsoleMenu.option(4, "Back");
+      ConsoleMenu.prompt();
       int choice = input.readInt();
       switch (choice) {
         case 1:
@@ -226,7 +227,7 @@ public class ManageAnnouncementsAction implements MenuItem {
           running = false;
           break;
         default:
-          System.out.println("Invalid option.");
+          ConsoleMenu.invalid();
           break;
       }
     }
