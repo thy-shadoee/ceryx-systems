@@ -32,4 +32,12 @@ public abstract class User {
   public void setPassword(String password) {
     this.password = password;
   }
+
+  public User withRole(Role newRole) {
+    return switch (newRole) {
+      case STUDENT -> new Student(id, username, password);
+      case OFFICER -> new Officer(id, username, password);
+      case ADMIN -> new Admin(id, username, password);
+    };
+  }
 }
