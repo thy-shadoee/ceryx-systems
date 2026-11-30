@@ -1,0 +1,74 @@
+package service;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+
+import model.Announcement;
+import model.Event;
+import org.junit.jupiter.api.Test;
+
+class AnnouncementManagerTest {
+  @Test
+  void startsWithDemoAnnouncements() {
+    assertEquals(3, new AnnouncementManager().getAll().size());
+  }
+
+  @Test
+  void addStoresAnnouncementAsLatest() {
+    AnnouncementManager manager = new AnnouncementManager();
+    Announcement added = new Event("Added", "Details");
+
+    manager.add(added);
+
+    assertEquals(4, manager.getAll().size());
+    assertSame(added, manager.getLatest());
+  }
+
+  @Test
+  void removeUsesOneBasedIndex() {
+    AnnouncementManager manager = new AnnouncementManager();
+    Announcement first = manager.getAll().get(0);
+
+    manager.remove(1);
+
+    assertEquals(2, manager.getAll().size());
+    assertTrue(manager.getAll().stream().noneMatch(first::equals));
+  }
+
+  @Test
+  void searchMatchesTitleAndDetailsCaseInsensitively() {
+    AnnouncementManager manager = new AnnouncementManager();
+
+    List<Announcement> byTitle = manager.search("OOP");
+    List<Announcement> byDetails = manager.search("MEDICAL");
+
+    assertEquals(1, byTitle.size());
+    assertEquals("OOP Final Project", byTitle.get(0).getTitle());
+    assertEquals(1, byDetails.size());
+    assertTrue(manager.search("missing").isEmpty());
+  }
+
+  @Test
+  void getLatestReturnsNullWhenEmpty() {
+    AnnouncementManager manager = new AnnouncementManager();
+    manager.remove(1);
+    manager.remove(1);
+    manager.remove(1);
+
+    assertNull(manager.getLatest());
+  }
+
+  @Test
+  void sortedListsContainAllAnnouncements() {
+    AnnouncementManager manager = new AnnouncementManager();
+    manager.add(new Event("Added", "Details"));
+
+    assertEquals(4, manager.getSortedByDate(true).size());
+    assertEquals(4, manager.getSortedByDate(false).size());
+    assertSame(manager.getLatest(), manager.getSortedByDate(true).get(0));
+  }
+}
