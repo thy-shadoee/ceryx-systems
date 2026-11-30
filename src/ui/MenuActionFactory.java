@@ -33,11 +33,11 @@ public class MenuActionFactory {
   }
 
   public MenuItem manageUsers() {
-    return new ManageUsersAction();
+    return new ManageUsersAction(userManager, input);
   }
   
   public MenuItem viewMembers() {
-    return new ViewMembersAction();
+    return new ViewMembersAction(userManager);
   }
 
   public MenuItem accountDetails() {

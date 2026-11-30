@@ -28,4 +28,17 @@ class UserTest {
     assertTrue(student.matchesPassword("newpassword"));
     assertFalse(student.matchesPassword("password"));
   }
+
+  @Test
+  void withRolePreservesIdentityAndPassword() {
+    Student student = new Student(4, "student", "password");
+
+    User promoted = student.withRole(Role.OFFICER);
+
+    assertTrue(promoted instanceof Officer);
+    assertEquals(4, promoted.getId());
+    assertEquals("student", promoted.getUsername());
+    assertEquals(Role.OFFICER, promoted.getRole());
+    assertTrue(promoted.matchesPassword("password"));
+  }
 }

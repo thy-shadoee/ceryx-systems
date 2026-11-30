@@ -1,5 +1,6 @@
 package model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -17,5 +18,12 @@ class RoleTest {
   void lowerRolesDoNotIncludeHigherRoles() {
     assertFalse(Role.STUDENT.hasAtLeast(Role.OFFICER));
     assertFalse(Role.OFFICER.hasAtLeast(Role.ADMIN));
+  }
+
+  @Test
+  void rolesHaveDisplayLabels() {
+    assertEquals("Student", Role.STUDENT.label());
+    assertEquals("Officer", Role.OFFICER.label());
+    assertEquals("Admin", Role.ADMIN.label());
   }
 }

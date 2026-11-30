@@ -3,7 +3,7 @@ package ui;
 import model.User;
 
 public class AccountDetailsAction implements MenuItem {
-  public final User user;
+  private final User user;
 
   public AccountDetailsAction(User user) {
     this.user = user;
@@ -16,6 +16,9 @@ public class AccountDetailsAction implements MenuItem {
 
   @Override
   public void execute() {
-    System.out.println("Viewing account details not implemented yet.");
+    System.out.println("ACCOUNT DETAILS");
+    System.out.printf("ID: %d%n", user.getId());
+    System.out.printf("Username: %s%n", user.getUsername());
+    System.out.printf("Role: %s%n", user.getRole().label());
   }
 }
