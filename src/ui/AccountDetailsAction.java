@@ -17,8 +17,9 @@ public class AccountDetailsAction implements MenuItem {
   @Override
   public void execute() {
     ConsoleMenu.heading("ACCOUNT DETAILS");
-    System.out.printf("ID: %d%n", user.getId());
-    System.out.printf("Username: %s%n", user.getUsername());
-    System.out.printf("Role: %s%n", user.getRole().label());
+    ConsoleMenu.detail("ID", String.valueOf(user.getId()));
+    ConsoleMenu.detail("Username", user.getUsername());
+    ConsoleMenu.detail("Role", user.getRole().label());
+    ConsoleMenu.footer();
   }
 }

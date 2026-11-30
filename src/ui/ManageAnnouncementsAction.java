@@ -101,6 +101,7 @@ public class ManageAnnouncementsAction implements MenuItem {
     ConsoleMenu.option(1, "EVENT");
     ConsoleMenu.option(2, "DEADLINE");
     ConsoleMenu.option(3, "FEE");
+    ConsoleMenu.footer();
     ConsoleMenu.prompt();
     int choice = input.readInt();
     switch (choice) {
@@ -126,10 +127,11 @@ public class ManageAnnouncementsAction implements MenuItem {
       return;
     }
 
-    System.out.println("Choose an announcement to edit:");
+    ConsoleMenu.heading("CHOOSE AN ANNOUNCEMENT TO EDIT");
     for (int i = 0; i < announcements.size(); i++) {
       ConsoleMenu.option(i + 1, announcements.get(i).getTitle());
     }
+    ConsoleMenu.footer();
     ConsoleMenu.prompt();
 
     int index = input.readInt();
@@ -179,10 +181,11 @@ public class ManageAnnouncementsAction implements MenuItem {
       return;
     }
 
-    System.out.println("Choose an announcement to delete:");
+    ConsoleMenu.heading("CHOOSE AN ANNOUNCEMENT TO DELETE");
     for (int i = 0; i < announcements.size(); i++) {
       ConsoleMenu.option(i + 1, announcements.get(i).getTitle());
     }
+    ConsoleMenu.footer();
     ConsoleMenu.prompt();
 
     int index = input.readInt();
@@ -211,6 +214,7 @@ public class ManageAnnouncementsAction implements MenuItem {
       ConsoleMenu.option(2, "Edit Announcement");
       ConsoleMenu.option(3, "Delete Announcement");
       ConsoleMenu.option(4, "Back");
+      ConsoleMenu.footer();
       ConsoleMenu.prompt();
       int choice = input.readInt();
       switch (choice) {

@@ -27,8 +27,12 @@ public class ManageUsersAction implements MenuItem {
   }
 
   private void printUsers(List<User> users) {
+    ConsoleMenu.tableRow("ID", "USERNAME", "ROLE");
+    ConsoleMenu.separator();
     for (User user : users) {
-      ConsoleMenu.option(user.getId(), user.getUsername() + " - " + user.getRole().label());
+      ConsoleMenu.tableRow(String.valueOf(user.getId()),
+                           user.getUsername(),
+                           user.getRole().label());
     }
   }
 
@@ -39,8 +43,9 @@ public class ManageUsersAction implements MenuItem {
       return null;
     }
 
-    System.out.println(question);
+    ConsoleMenu.heading(question);
     printUsers(users);
+    ConsoleMenu.footer();
     ConsoleMenu.prompt();
 
     int choice = input.readInt();
@@ -56,6 +61,7 @@ public class ManageUsersAction implements MenuItem {
     ConsoleMenu.option(1, "Student");
     ConsoleMenu.option(2, "Officer");
     ConsoleMenu.option(3, "Admin");
+    ConsoleMenu.footer();
     ConsoleMenu.prompt();
 
     return switch (input.readInt()) {
@@ -69,10 +75,11 @@ public class ManageUsersAction implements MenuItem {
   private void viewUsers() {
     ConsoleMenu.heading("USERS");
     printUsers(userManager.getUsers());
+    ConsoleMenu.footer();
   }
 
   private void changeUserRole() {
-    User selected = selectUser("Choose a user to change role:");
+    User selected = selectUser("CHOOSE A USER TO CHANGE ROLE:");
     if (selected == null) {
       return;
     }
@@ -101,7 +108,7 @@ public class ManageUsersAction implements MenuItem {
   }
 
   private void resetUserPassword() {
-    User selected = selectUser("Choose a user to reset password:");
+    User selected = selectUser("CHOOSE A USER TO RESET PASSWORD:");
     if (selected == null) {
       return;
     }
@@ -117,7 +124,7 @@ public class ManageUsersAction implements MenuItem {
   }
 
   private void deleteUser() {
-    User selected = selectUser("Choose a user to delete:");
+    User selected = selectUser("CHOOSE A USER TO DELETE:");
     if (selected == null) {
       return;
     }
@@ -151,6 +158,7 @@ public class ManageUsersAction implements MenuItem {
       ConsoleMenu.option(3, "Reset Password");
       ConsoleMenu.option(4, "Delete User");
       ConsoleMenu.option(5, "Back");
+      ConsoleMenu.footer();
       ConsoleMenu.prompt();
 
       switch (input.readInt()) {

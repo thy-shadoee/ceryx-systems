@@ -51,6 +51,7 @@ public class Dashboard {
     for (int i = 0; i < menuItems.size(); i++) {
       ConsoleMenu.option(i + 1, menuItems.get(i).label());
     }
+    ConsoleMenu.footer();
     ConsoleMenu.prompt();
 
     int choice = input.readInt();

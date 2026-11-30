@@ -43,6 +43,7 @@ public class LoginMenu {
       ConsoleMenu.option(1, "Register");
       ConsoleMenu.option(2, "Log In");
       ConsoleMenu.option(3, "Exit");
+      ConsoleMenu.footer();
       ConsoleMenu.prompt();
 
       int choice = input.readInt();

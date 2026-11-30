@@ -67,6 +67,7 @@ public class ViewAnnouncementsAction implements MenuItem {
       ConsoleMenu.option(2, "Oldest First");
       ConsoleMenu.option(3, "Search");
       ConsoleMenu.option(4, "Back");
+      ConsoleMenu.footer();
       ConsoleMenu.prompt();
       int choice = input.readInt();
       switch (choice) {
