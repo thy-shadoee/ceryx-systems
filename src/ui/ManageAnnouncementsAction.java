@@ -98,7 +98,7 @@ public class ManageAnnouncementsAction implements MenuItem {
 
   public void newAnnouncement() {
     System.out.println("Choose a category:");
-    System.out.println("(1) NEWS / EVENT");
+    System.out.println("(1) EVENT");
     System.out.println("(2) DEADLINE");
     System.out.println("(3) FEE");
     System.out.print(": ");

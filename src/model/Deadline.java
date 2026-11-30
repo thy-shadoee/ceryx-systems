@@ -37,6 +37,13 @@ public class Deadline extends Announcement {
     super.display();
     System.out.println("Subject: " + subject);
     System.out.println("Due Date: " + dueDate);
-    System.out.println("Days Left: " + ChronoUnit.DAYS.between(LocalDate.now(), dueDate));
+    long daysLeft = ChronoUnit.DAYS.between(LocalDate.now(), dueDate);
+    if (daysLeft < 0) {
+      System.out.println("Overdue by " + Math.abs(daysLeft) + " day(s).");
+    } else if (daysLeft == 0) {
+      System.out.println("Due today.");
+    } else {
+      System.out.println("Days Left: " + daysLeft);
+    }
   }
 }
