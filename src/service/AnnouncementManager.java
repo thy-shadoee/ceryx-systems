@@ -10,6 +10,7 @@ import model.Announcement;
 import model.Deadline;
 import model.Event;
 import model.Fee;
+import model.Questionnaire;
 
 public class AnnouncementManager {
   private List<Announcement> announcements = new ArrayList<>();
@@ -52,6 +53,8 @@ public class AnnouncementManager {
         extra = ((Deadline) announcement).getSubject().toLowerCase();
       } else if (announcement instanceof Fee) {
         extra = String.valueOf(((Fee) announcement).getAmount()).toLowerCase();
+      } else if (announcement instanceof Questionnaire) {
+        extra = String.join(" ", ((Questionnaire) announcement).getOptions()).toLowerCase();
       }
 
       if (title.contains(query) || details.contains(query) || extra.contains(query)) {
