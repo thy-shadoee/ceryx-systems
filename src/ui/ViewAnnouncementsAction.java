@@ -55,7 +55,7 @@ public class ViewAnnouncementsAction implements MenuItem {
   public void execute() {
     boolean running = true;
     while (running) {
-      System.out.println("ANNOUNCEMENTS");
+      ConsoleMenu.heading("ANNOUNCEMENTS");
 
       if (announcementManager.getAll().isEmpty()) {
         System.out.println("There are no announcements to display.");
@@ -63,11 +63,12 @@ public class ViewAnnouncementsAction implements MenuItem {
         return;
       }
 
-      System.out.println("(1) Newest First");
-      System.out.println("(2) Oldest First");
-      System.out.println("(3) Search");
-      System.out.println("(4) Back");
-      System.out.print(": ");
+      ConsoleMenu.option(1, "Newest First");
+      ConsoleMenu.option(2, "Oldest First");
+      ConsoleMenu.option(3, "Search");
+      ConsoleMenu.option(4, "Back");
+      ConsoleMenu.footer();
+      ConsoleMenu.prompt();
       int choice = input.readInt();
       switch (choice) {
         case 1:
@@ -83,7 +84,7 @@ public class ViewAnnouncementsAction implements MenuItem {
           running = false;
           break;
         default:
-          break;
+          ConsoleMenu.invalid();
       }
     }
   }

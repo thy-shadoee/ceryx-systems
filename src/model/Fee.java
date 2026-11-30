@@ -35,8 +35,15 @@ public class Fee extends Announcement {
   @Override
   public void display() {
     super.display();
-    System.out.println("Amount: " + amount);
-    System.out.println("Due Date: " + dueDate);
-    System.out.println("Days Left: " + ChronoUnit.DAYS.between(LocalDate.now(), dueDate));
+    System.out.printf("%-11s%s%n", "Amount:", amount);
+    System.out.printf("%-11s%s%n", "Due Date:", dueDate);
+    long daysLeft = ChronoUnit.DAYS.between(LocalDate.now(), dueDate);
+    if (daysLeft < 0) {
+      System.out.printf("%-11s%s%n", "Days Left:", "Overdue by " + Math.abs(daysLeft) + " day(s).");
+    } else if (daysLeft == 0) {
+      System.out.printf("%-11s%s%n", "Days Left:", "Due today.");
+    } else {
+      System.out.printf("%-11s%s%n", "Days Left:", daysLeft);
+    }
   }
 }

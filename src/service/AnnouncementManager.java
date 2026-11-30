@@ -46,7 +46,15 @@ public class AnnouncementManager {
     for (Announcement announcement : announcements) {
       String title = announcement.getTitle().toLowerCase();
       String details = announcement.getDetails().toLowerCase();
-      if (title.contains(query) || details.contains(query)) {
+      String extra = "";
+
+      if (announcement instanceof Deadline) {
+        extra = ((Deadline) announcement).getSubject().toLowerCase();
+      } else if (announcement instanceof Fee) {
+        extra = String.valueOf(((Fee) announcement).getAmount()).toLowerCase();
+      }
+
+      if (title.contains(query) || details.contains(query) || extra.contains(query)) {
         results.add(announcement);
       }
     }

@@ -21,17 +21,20 @@ public class ViewMembersAction implements MenuItem {
   public void execute() {
     List<User> members = userManager.getUsers();
 
-    System.out.println("MEMBERS");
+    ConsoleMenu.heading("MEMBERS");
     if (members.isEmpty()) {
-      System.out.println("There are no members yet.");
+      ConsoleMenu.line("There are no members yet.");
+      ConsoleMenu.footer();
       return;
     }
 
+    ConsoleMenu.tableRow("ID", "USERNAME", "ROLE");
+    ConsoleMenu.separator();
     for (User member : members) {
-      System.out.printf("(%d) %s - %s%n",
-                        member.getId(),
-                        member.getUsername(),
-                        member.getRole().label());
+      ConsoleMenu.tableRow(String.valueOf(member.getId()),
+                           member.getUsername(),
+                           member.getRole().label());
     }
+    ConsoleMenu.footer();
   }
 }

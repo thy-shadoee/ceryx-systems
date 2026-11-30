@@ -47,16 +47,18 @@ public class Dashboard {
 
     showLatestAnnouncement();
 
-    System.out.println();
+    ConsoleMenu.heading("MAIN MENU");
     for (int i = 0; i < menuItems.size(); i++) {
-      System.out.printf("(%d) %s%n", i+1, menuItems.get(i).label());
+      ConsoleMenu.option(i + 1, menuItems.get(i).label());
     }
+    ConsoleMenu.footer();
+    ConsoleMenu.prompt();
 
     int choice = input.readInt();
     if (choice >= 1 && choice <= menuItems.size()) {
       menuItems.get(choice - 1).execute();
     } else {
-      System.out.println("Invalid choice.");
+      ConsoleMenu.invalid();
     }
   }
 }

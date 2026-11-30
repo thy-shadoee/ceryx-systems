@@ -40,15 +40,21 @@ class AnnouncementManagerTest {
   }
 
   @Test
-  void searchMatchesTitleAndDetailsCaseInsensitively() {
+  void searchMatchesTitleDetailsAndExtraFields() {
     AnnouncementManager manager = new AnnouncementManager();
 
     List<Announcement> byTitle = manager.search("OOP");
     List<Announcement> byDetails = manager.search("MEDICAL");
+    List<Announcement> bySubject = manager.search("OOP 101");
+    List<Announcement> byAmount = manager.search("200");
 
     assertEquals(1, byTitle.size());
     assertEquals("OOP Final Project", byTitle.get(0).getTitle());
     assertEquals(1, byDetails.size());
+    assertEquals(1, bySubject.size());
+    assertEquals("OOP Final Project", bySubject.get(0).getTitle());
+    assertEquals(1, byAmount.size());
+    assertEquals("Student Membership Fee", byAmount.get(0).getTitle());
     assertTrue(manager.search("missing").isEmpty());
   }
 
