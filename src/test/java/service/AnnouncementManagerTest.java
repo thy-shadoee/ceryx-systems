@@ -9,6 +9,7 @@ import java.util.List;
 
 import model.Announcement;
 import model.Event;
+import model.Questionnaire;
 import org.junit.jupiter.api.Test;
 
 class AnnouncementManagerTest {
@@ -56,6 +57,20 @@ class AnnouncementManagerTest {
     assertEquals(1, byAmount.size());
     assertEquals("Student Membership Fee", byAmount.get(0).getTitle());
     assertTrue(manager.search("missing").isEmpty());
+  }
+
+  @Test
+  void searchMatchesQuestionnaireQuestion() {
+    AnnouncementManager manager = new AnnouncementManager();
+    manager.add(new Questionnaire("Party food?", List.of("Chicken", "Burger")));
+
+    List<Announcement> byQuestion = manager.search("PARTY");
+    List<Announcement> byOption = manager.search("CHICKEN");
+
+    assertEquals(1, byQuestion.size());
+    assertEquals("Party food?", byQuestion.get(0).getTitle());
+    assertEquals(1, byOption.size());
+    assertEquals("Party food?", byOption.get(0).getTitle());
   }
 
   @Test

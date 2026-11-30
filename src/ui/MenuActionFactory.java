@@ -25,7 +25,7 @@ public class MenuActionFactory {
   }
 
   public MenuItem viewAnnouncements() {
-    return new ViewAnnouncementsAction(announcementManager, input);
+    return new ViewAnnouncementsAction(announcementManager, input, currentUser);
   }
 
   public MenuItem manageAnnouncements() {
